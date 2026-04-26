@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Focus Mode</title>
+  <link rel="stylesheet" href="css/focus.css">
+</head>
+<body>
+  <div class="container" id="reflection-container">
+    <h1 id="reflection-msg">Why are you opening this?</h1>
+    <p>Please specify your reason in one line before proceeding.</p>
+    <div style="margin-top: 20px;">
+      <input type="text" id="reflection-input" placeholder="Your reason..." autocomplete="off" />
+      <button id="submit-reason-btn">Submit</button>
+    </div>
+  </div>
+
+  <div class="container" id="blocked-container" style="display: none;">
+    <h1 id="blocked-msg">You're trying to visit a blocked site.</h1>
+    <p>Your focus today:</p>
+    <h2 id="focus-display">...</h2>
+    <div style="font-style: italic; opacity: 0.8; margin-bottom: 20px;" id="user-reason-display"></div>
+    <button id="back-btn">Back to work</button>
+  </div>
+  <script src="js/focus.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusDash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Top Bar Controls -->
+    <div id="top-controls">
+      <div id="focus-toggle-container">
+        <label class="switch">
+          <input type="checkbox" id="main-focus-mode-toggle" />
+          <span class="slider round"></span>
+        </label>
+        <span class="toggle-text">Focus Mode</span>
+      </div>
+      <div id="pomodoro-container">
+        <div id="pomodoro-display">20:00</div>
+        <div id="pomodoro-controls">
+          <button id="pomodoro-start">Start</button>
+          <button id="pomodoro-reset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dashboard-center">
+      <div id="clock">00:00</div>
+      <div id="greeting">Good morning, friend</div>
+      <div id="focus-area">
+        <input type="text" id="focus-input" placeholder="What is your main focus today?" autocomplete="off" />
+        <div id="focus-display-box" style="display: none;">
+          <div id="focus-label">TODAY</div>
+          <h2 id="focus-display"></h2>
+          <button id="focus-change-btn">Change</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Right Panel: To-Do List -->
+    <div id="todo-panel">
+      <h3>Today's Tasks</h3>
+      <div id="todo-input-container">
+        <input type="text" id="todo-input" placeholder="Add a new task..." autocomplete="off"/>
+        <button id="add-todo-btn">+</button>
+      </div>
+      <ul id="todo-list"></ul>
+    </div>
+    
+    <!-- Stats Panel -->
+    <div id="stats-panel">
+      <button id="top-sites-toggle-btn">Show Top Sites ▼</button>
+      <div id="top-sites-collapse" style="display: none;">
+        <div id="top-sites-list"></div>
+      </div>
+      
+      <h3 id="stats-title-weekly">Weekly Overview</h3>
+      <div id="weekly-chart">
+        <!-- Bars will be injected here -->
+      </div>
+      <div id="weekly-labels">
+        <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+      </div>
+    </div>
+
+    <!-- Gear Icon -->
+    <div id="settings-icon">⚙️</div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" style="display: none;">
+      <div id="settings-modal-content">
+        <h2>Settings</h2>
+        
+        <div class="setting-group">
+          <label for="name-input">Your Name</label>
+          <input type="text" id="name-input" placeholder="e.g., friend" />
+        </div>
+        
+        <div class="setting-group">
+          <label for="wallpaper-upload">Custom Wallpaper</label>
+          <input type="file" id="wallpaper-upload" accept="image/*" />
+          <small>Max ~1.5MB after compression</small>
+        </div>
+        
+        <div class="setting-group">
+          <label for="wallpaper-upload">Custom Wallpaper</label>
+          <input type="file" id="wallpaper-upload" accept="image/*" />
+          <small>Max ~1.5MB after compression</small>
+        </div>
+        
+        <div class="setting-group">
+          <label>Blocked Domains</label>
+          <div style="display: flex; gap: 5px; margin-bottom: 10px;">
+            <input type="text" id="new-domain-input" placeholder="e.g., reddit.com" autocomplete="off" />
+            <button id="add-domain-btn">Add</button>
+          </div>
+          <ul id="blocked-domains-list"></ul>
+        </div>
+        
+        <div class="setting-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="session-only-toggle" />
+            <span>Session-only stats (no history after browser exit)</span>
+          </label>
+        </div>
+        
+        <div class="setting-group" style="margin-top: 30px;">
+          <button id="export-data-btn">Export Data (Backup)</button>
+        </div>
+
+        <button id="close-settings-btn">Close</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="js/dashboard.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

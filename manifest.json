@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "FocusDash",
+  "version": "1.0.0",
+  "description": "Brave New Tab Productivity Dashboard",
+  "incognito": "split",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "chrome_url_overrides": {
+    "newtab": "dashboard.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "focus.html",
+        "css/*",
+        "js/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
